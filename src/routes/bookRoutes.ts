@@ -6,12 +6,11 @@ const router = Router()
 const bookService = new BookService()
 
 // GET /api/books - Fetch paginated books
-router.get('/', (req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
   try {
-    const page = parseInt(req.query.page as string) || 1
-    const limit = parseInt(req.query.limit as string) || 10
-
-    const { books, pagination } = bookService.getBooks(page, limit)
+    const page = parseInt(req.query.page as string) || 1;
+    const search = req.query.search as string || null;
+    const { books, pagination } = await bookService.getBooks(page, search)
 
     const response: PaginatedResponse<any> = {
       success: true,
@@ -19,6 +18,7 @@ router.get('/', (req: Request, res: Response) => {
       pagination,
       timestamp: new Date().toISOString()
     }
+
     res.json(response)
   } catch (error: any) {
     res.status(500).json({
@@ -31,9 +31,9 @@ router.get('/', (req: Request, res: Response) => {
 })
 
 // GET /api/books/:id - Fetch book details
-router.get('/:id', (req: Request, res: Response) => {
+router.get('/:id', async (req: Request, res: Response) => {
   try {
-    const book = bookService.getBookById(req.params.id)
+    const book = await bookService.getBookById(req.params.id)
 
     if (!book) {
       return res.status(404).json({
@@ -49,28 +49,7 @@ router.get('/:id', (req: Request, res: Response) => {
       data: book,
       timestamp: new Date().toISOString()
     }
-    res.json(response)
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      data: null,
-      error: error.message,
-      timestamp: new Date().toISOString()
-    })
-  }
-})
 
-// GET /api/books/related/:id - Fetch related books
-router.get('/related/:id', (req: Request, res: Response) => {
-  try {
-    const limit = parseInt(req.query.limit as string) || 5
-    const relatedBooks = bookService.getRelatedBooks(req.params.id, limit)
-
-    const response: ApiResponse<any> = {
-      success: true,
-      data: relatedBooks,
-      timestamp: new Date().toISOString()
-    }
     res.json(response)
   } catch (error: any) {
     res.status(500).json({

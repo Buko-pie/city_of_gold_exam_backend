@@ -1,8 +1,9 @@
 import express from 'express'
 import cors from 'cors'
+import cookieParser from 'cookie-parser'
 import bookRoutes from './routes/bookRoutes.js'
-import searchRoutes from './routes/searchRoutes.js'
-import collectionRoutes from './routes/collectionRoutes.js'
+import favoriteRoutes from './routes/favoriteRoutes.js'
+
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -10,6 +11,7 @@ const PORT = process.env.PORT || 3000
 // Middleware
 app.use(cors())
 app.use(express.json())
+app.use(cookieParser())
 
 // Health check route
 app.get('/health', (req, res) => {
@@ -18,8 +20,7 @@ app.get('/health', (req, res) => {
 
 // API Routes
 app.use('/api/books', bookRoutes)
-app.use('/api/search', searchRoutes)
-app.use('/api/collections', collectionRoutes)
+app.use('/api/favorites', favoriteRoutes)
 
 // 404 handler
 app.use((req, res) => {

@@ -1,14 +1,24 @@
+interface Person {
+  name: string;
+  birth_year: number;
+  death_year: number;
+}
+
 export interface Book {
-  id: string
-  title: string
-  author: string
-  isbn: string
-  publicationDate: string
-  description: string
-  genre: string[]
-  rating: number
-  coverImage: string
-  pageCount: number
+  id: number;
+  title: string;
+  author: Person;
+  authors?: Person[];
+  summaries: string[];
+  editors: Person[];
+  translators: Person[];
+  subjects: string[];
+  bookshelves: string[];
+  languages: string[];
+  copyright: boolean;
+  media_type: "Text" | "Video" | "Audio";
+  formats: Record<string, string>
+  download_count: number;
 }
 
 export interface Collection {
@@ -19,25 +29,28 @@ export interface Collection {
   updatedAt: string
 }
 
-export interface Filter {
-  type: 'genre' | 'author' | 'year'
-  value: string
+
+export interface Results_Gutendex {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: Book[];
 }
 
 export interface ApiResponse<T> {
-  success: boolean
-  data: T
-  error?: string
-  timestamp: string
+  success: boolean;
+  data: T;
+  error?: string;
+  timestamp: string;
 }
 
 export interface PaginationMeta {
-  currentPage: number
-  totalPages: number
-  totalItems: number
-  itemsPerPage: number
+  currentPage: number;
+  totalItems: number;
+  next_page: string | null;
+  prev_page: string | null;
 }
 
 export interface PaginatedResponse<T> extends ApiResponse<T[]> {
-  pagination: PaginationMeta
+  pagination: PaginationMeta;
 }

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: book-explorer-backend
+    runtime: node
+    buildCommand: npm install && npm run prisma:generate && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BOOK_URL_BASE
+        value: https://gutendex.com/books
+      - key: DATABASE_URL
+        value: file:/var/data/dev.db
+    disk:
+      name: sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
