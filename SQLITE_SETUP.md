@@ -135,7 +135,6 @@ Push to main branch - Render auto-deploys.
 
 ### User Table
 - `id` (String, Primary Key)
-- `email` (String, Unique)
 - `createdAt` (DateTime)
 - `updatedAt` (DateTime)
 

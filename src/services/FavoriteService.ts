@@ -4,18 +4,20 @@ const prisma = new PrismaClient();
 
 export class FavoriteService {
   async addFavorite(userId: string, bookId: number, title: string, author: string) {
-    return prisma.favorite.upsert({
-      where: {
-        userId_bookId: { userId, bookId }
-      },
-      update: {},
-      create: {
-        userId,
-        bookId,
-        title,
-        author
-      }
-    });
+    return prisma.$transaction( async (tx) => {
+      return tx.favorite.upsert({
+        where: {
+          userId_bookId: { userId, bookId }
+        },
+        update: {},
+        create: {
+          userId,
+          bookId,
+          title,
+          author
+        }
+      });
+    })
   }
 
   async removeFavorite(userId: string, bookId: number) {
@@ -27,6 +29,7 @@ export class FavoriteService {
   }
 
   async getUserFavorites(userId: string) {
+    console.log(`FETCHING FAVOURITES OF USER: ${userId}`);
     return prisma.favorite.findMany({
       where: { userId },
       orderBy: { addedAt: 'desc' }
@@ -42,12 +45,14 @@ export class FavoriteService {
     return !!favorite;
   }
 
-  async getOrCreateUser(email: string) {
-    return prisma.user.upsert({
-      where: { email },
-      update: {},
-      create: { email }
-    });
+  async getOrCreateUser(session_id: string) {
+    return prisma.$transaction( async (tx) => {
+      return tx.user.upsert({
+        where: { session_id },
+        update: {},
+        create: { session_id }
+      });
+    })
   }
 }
 
